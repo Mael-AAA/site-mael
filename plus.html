@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="fr" data-page="plus">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Le + — Maël Baudet</title>
+  <meta name="description" content="Le + de Maël Baudet : un mini-jeu de basket, 31 passions, ses livres et films préférés, sa boîte à outils et un formulaire de contact.">
+  <meta name="theme-color" content="#ffffff">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="fr_FR">
+  <meta property="og:title" content="Le + — Maël Baudet">
+  <meta property="og:description" content="Mini-jeu, passions, étagère et contact : tout ce qui ne rentre pas dans un CV.">
+  <meta property="og:image" content="https://mael.baudet.workers.dev/assets/img/web/portrait.webp">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700..900&family=Geist:wght@400..700&family=Geist+Mono:wght@500;600&family=Instrument+Serif:ital@0;1&display=swap">
+  <link rel="stylesheet" href="assets/styles.css">
+  <script>
+    (function (h) {
+      h.classList.add('js');
+      // Mouvement réduit : réglage de l'appareil, sauf choix contraire du visiteur (bouton « Animations »)
+      var calm = !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
+      try { var m = localStorage.getItem('mb-motion'); if (m === 'on') calm = false; else if (m === 'off') calm = true; } catch (e) {}
+      if (calm) h.classList.add('calm');
+      try {
+        if (!calm && sessionStorage.getItem('mb-transition')) h.classList.add('is-arriving');
+        else if (!calm && !sessionStorage.getItem('mb-intro')) h.classList.add('is-intro');
+      } catch (e) {}
+      setTimeout(function () { if (!window.__mb) { h.classList.add('fallback', 'is-ready'); h.classList.remove('is-intro', 'is-arriving'); } }, 4000);
+    })(document.documentElement);
+  </script>
+  <script src="assets/main.js" defer></script>
+  <script src="assets/jeu.js" defer></script>
+  <script src="assets/passions.js" defer></script>
+  <script>
+    (function () {
+      var h = location.hostname;
+      if (!h || h === 'localhost' || /^(127\.|192\.168\.|10\.)/.test(h)) return;
+      var s = document.createElement('script'); s.async = true;
+      s.src = 'https://www.googletagmanager.com/gtag/js?id=G-GEMMM2HY99'; document.head.appendChild(s);
+      window.dataLayer = window.dataLayer || []; window.gtag = function () { dataLayer.push(arguments); };
+      gtag('js', new Date()); gtag('config', 'G-GEMMM2HY99');
+    })();
+  </script>
+</head>
+<body id="top">
+  <a class="skip" href="#main">Aller au contenu</a>
+
+  <div class="curtain" aria-hidden="true">
+    <div class="curtain__panels seven"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+    <div class="curtain__intro">
+      <p class="curtain__name"><span>Maël</span><span>Baudet</span></p>
+      <p class="curtain__count">24</p>
+    </div>
+  </div>
+  <div class="progress" aria-hidden="true"></div>
+
+  <header class="nav" id="nav">
+    <a class="logo" href="index.html" aria-label="Maël Baudet, accueil">
+      <span class="logo__mark seven" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
+      <span class="logo__text">Maël Baudet</span>
+    </a>
+    <nav class="nav__links" aria-label="Navigation principale">
+      <a class="nav__link k1" href="experience.html" data-roll>Expérience</a>
+      <a class="nav__link k5" href="formation.html" data-roll>Formation</a>
+      <a class="nav__plus" href="plus.html" aria-label="Le plus : mini-jeu, passions, étagère, contact" data-cursor="Le +" data-cursor-color="var(--c6)">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v18M3 12h18" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg>
+      </a>
+    </nav>
+    <a class="btn btn--ink nav__cta" href="#contact" data-magnetic>Contact</a>
+    <button class="burger" type="button" aria-expanded="false" aria-controls="menu" aria-label="Ouvrir le menu"><span></span><span></span></button>
+  </header>
+
+  <div class="menu" id="menu">
+    <div class="menu__panels seven" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+    <nav class="menu__list" aria-label="Menu">
+      <a class="menu__link" href="index.html" style="--i:0"><small>00</small>Accueil</a>
+      <a class="menu__link" href="experience.html" style="--i:1"><small>01</small>Expérience</a>
+      <a class="menu__link" href="formation.html" style="--i:2"><small>02</small>Formation</a>
+      <a class="menu__link" href="plus.html" style="--i:3"><small>03</small>Le +</a>
+      <a class="menu__link" href="#contact" style="--i:4"><small>04</small>Contact</a>
+    </nav>
+    <div class="menu__foot">
+      <a class="chip" href="mailto:mbaudet967@gmail.com">mbaudet967@gmail.com</a>
+      <a class="chip" href="assets/CV_Maël_BAUDET_alternance.pdf" target="_blank" rel="noopener">CV · PDF</a>
+    </div>
+  </div>
+
+  <div class="cursor" aria-hidden="true"><div class="cursor__ring"><span class="cursor__label"></span></div></div>
+
+  <main id="main">
+
+    <!-- ===== En-tête ===== -->
+    <section class="page-hero plus-hero k6" aria-labelledby="page-title">
+      <div class="wrap plus-hero__grid">
+        <div>
+          <p class="eyebrow" data-hero style="--d:.1s">Chapitre 03 — Hors terrain</p>
+          <h1 class="page-hero__title display playful" id="page-title" data-chars data-label="Le plus">Le +</h1>
+          <p class="lead plus-hero__lead" data-hero style="--d:.65s">Ce qui ne rentre pas dans un CV&nbsp;: un mini-jeu, trente et une passions, mes livres et films de chevet, ma boîte à outils… et de quoi m’écrire.</p>
+          <nav class="quicknav" data-hero style="--d:.8s" aria-label="Sur cette page">
+            <a class="chip k1" href="#jouer">Mini-jeu</a>
+            <a class="chip k3" href="#passions">Passions</a>
+            <a class="chip k4" href="#etagere">Étagère</a>
+            <a class="chip k2" href="#outils">Boîte à outils</a>
+            <a class="chip k7" href="#ecrire">M’écrire</a>
+          </nav>
+        </div>
+        <div class="plus-sign" data-hero style="--d:.35s" aria-hidden="true">
+          <div class="plus-sign__rot"><i></i><i></i></div>
+          <div class="plus-sign__core"><span class="ball"></span></div>
+        </div>
+      </div>
+      <div class="page-band seven" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i class="is-me"></i><i></i></div>
+    </section>
+
+    <!-- ===== Mini-jeu ===== -->
+    <section class="section" id="jouer" aria-labelledby="jeu-title" style="padding-top:clamp(3rem, 7vw, 6rem)">
+      <div class="wrap">
+        <header class="section-head section-head--split">
+          <div>
+            <p class="eyebrow k1" data-reveal>Mi-temps</p>
+            <h2 class="h2" id="jeu-title" data-split>À vous de <em>shooter</em></h2>
+          </div>
+          <p class="lead" data-reveal>Douze saisons de basket en club, ça laisse des traces. Tirez en arrière, visez, relâchez… puis tentez le défi des 24&nbsp;secondes.</p>
+        </header>
+
+        <div class="game" data-game data-reveal>
+          <div class="game__bar">
+            <div class="game__stat"><span class="mono">Score</span><span class="led-wrap k3"><span class="led" data-ghost="888"><span data-score>0</span></span></span></div>
+            <div class="game__stat"><span class="mono">Chrono</span><span class="led-wrap k1"><span class="led" data-ghost="88"><span data-timer>--</span></span></span></div>
+            <div class="game__stat"><span class="mono">Record</span><span class="led-wrap k4"><span class="led" data-ghost="888"><span data-best>0</span></span></span></div>
+            <div class="game__actions">
+              <button class="btn btn--light" type="button" data-start>Défi 24&nbsp;s</button>
+            </div>
+          </div>
+          <div class="game__stage">
+            <canvas class="game__canvas" tabindex="0" aria-label="Mini-jeu de basket. Glissez vers l’arrière puis relâchez pour tirer. Au clavier : flèches haut et bas pour l’angle, gauche et droite pour la puissance, Espace pour tirer."></canvas>
+            <p class="game__hint mono">Glissez vers l’arrière, relâchez pour tirer<span class="hint-kbd"> · clavier&nbsp;: flèches + Espace</span></p>
+            <div class="game__overlay" hidden>
+              <div class="game__result" role="status">
+                <p class="mono" data-headline>Fin du chrono&nbsp;!</p>
+                <b data-final>0</b>
+                <p data-verdict>points</p>
+                <div class="game__again">
+                  <button class="btn btn--ink" type="button" data-start>Rejouer <span class="arrow" aria-hidden="true">↻</span></button>
+                  <button class="btn" type="button" data-free>Tir libre</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Passions : la fosse à balles ===== -->
+    <section class="section" id="passions" aria-labelledby="passions-title" style="padding-top:0">
+      <div class="wrap">
+        <header class="section-head section-head--split">
+          <div>
+            <p class="eyebrow k3" data-reveal>En vrac</p>
+            <h2 class="h2" id="passions-title" data-split>Trente et une <em>passions</em></h2>
+          </div>
+          <p class="lead" data-reveal>Du reblochon au rêve lucide&nbsp;: attrapez une balle, lancez-la, ou secouez tout le panier.</p>
+        </header>
+
+        <div class="pit" data-pit role="list" aria-label="Mes passions">
+          <span class="pit__ball k1" role="listitem">Famille</span>
+          <span class="pit__ball k2" role="listitem">Ikigai</span>
+          <span class="pit__ball k3" role="listitem">Hacker</span>
+          <span class="pit__ball k4" role="listitem">Musique</span>
+          <span class="pit__ball k5" role="listitem">Mentalisme</span>
+          <span class="pit__ball k6" role="listitem">Échecs</span>
+          <span class="pit__ball k7" role="listitem">Randonnée</span>
+          <span class="pit__ball k2" role="listitem">Ski de piste</span>
+          <span class="pit__ball k3" role="listitem">Trail</span>
+          <span class="pit__ball k4" role="listitem">Informatique</span>
+          <span class="pit__ball k5" role="listitem">Startup</span>
+          <span class="pit__ball k6" role="listitem">Ski de fond</span>
+          <span class="pit__ball k7" role="listitem">Montagne</span>
+          <span class="pit__ball k1" role="listitem">Amis</span>
+          <span class="pit__ball k2" role="listitem">Snowboard</span>
+          <span class="pit__ball k3" role="listitem">Business</span>
+          <span class="pit__ball k4" role="listitem">Reblochon</span>
+          <span class="pit__ball pit__ball--basket" role="listitem">Basketball</span>
+          <span class="pit__ball k6" role="listitem">Hypnose</span>
+          <span class="pit__ball k7" role="listitem">Magie</span>
+          <span class="pit__ball k5" role="listitem">Développement personnel</span>
+          <span class="pit__ball k2" role="listitem">Agence IA</span>
+          <span class="pit__ball k6" role="listitem">Rêve lucide</span>
+          <span class="pit__ball k4" role="listitem">Méditation</span>
+          <span class="pit__ball k3" role="listitem">Intelligence artificielle</span>
+          <span class="pit__ball k3" role="listitem">Miel</span>
+          <span class="pit__ball k7" role="listitem">Voyage</span>
+          <span class="pit__ball k1" role="listitem">Lecture</span>
+          <span class="pit__ball k6" role="listitem">Cinéma</span>
+          <span class="pit__ball k2" role="listitem">Aviron</span>
+          <span class="pit__ball k4" role="listitem">Escalade</span>
+        </div>
+        <div class="pit__tools">
+          <p class="mono">Attrapez · lancez · 31 passions en vrac</p>
+          <button class="btn" type="button" data-shake>Secouer le panier <span aria-hidden="true">↯</span></button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== L'étagère ===== -->
+    <section class="section" id="etagere" aria-labelledby="etagere-title" style="padding-top:0">
+      <div class="wrap">
+        <header class="section-head section-head--split">
+          <div>
+            <p class="eyebrow k4" data-reveal>Table de chevet</p>
+            <h2 class="h2" id="etagere-title" data-split>Mon <em>étagère</em></h2>
+          </div>
+          <p class="lead" data-reveal>Les livres qui m’ont fait avancer, les films que je revois sans me lasser, et quelques animes (dont un, évidemment, sur le basket).</p>
+        </header>
+
+        <div class="shelves">
+          <div class="shelf k5" data-reveal>
+            <div class="shelf__head"><h3 class="shelf__name">Business &amp; état d’esprit</h3><span class="shelf__count mono">5 livres</span></div>
+            <ul class="shelf__row">
+              <li><figure class="book" style="--r:-2deg"><img src="assets/img/web/think-and-grow-rich.webp" alt="Livre : Think and Grow Rich" width="480" height="720" loading="lazy"><figcaption>Think and Grow Rich</figcaption></figure></li>
+              <li><figure class="book" style="--r:1.5deg"><img src="assets/img/web/how-to-talk-to-anyone.webp" alt="Livre : How to Talk to Anyone" width="480" height="720" loading="lazy"><figcaption>How to Talk to Anyone</figcaption></figure></li>
+              <li><figure class="book" style="--r:-1deg"><img src="assets/img/web/thinking-in-bets.webp" alt="Livre : Thinking in Bets" width="480" height="720" loading="lazy"><figcaption>Thinking in Bets</figcaption></figure></li>
+              <li><figure class="book" style="--r:2.5deg"><img src="assets/img/web/the-one-thing.webp" alt="Livre : The One Thing" width="480" height="720" loading="lazy"><figcaption>The One Thing</figcaption></figure></li>
+              <li><figure class="book" style="--r:-3deg"><img src="assets/img/web/comment-se-faire-des-amis.webp" alt="Livre : Comment se faire des amis" width="480" height="720" loading="lazy"><figcaption>Comment se faire des amis</figcaption></figure></li>
+            </ul>
+            <div class="shelf__plank stripes" aria-hidden="true"></div>
+          </div>
+
+          <div class="shelf k7" data-reveal>
+            <div class="shelf__head"><h3 class="shelf__name">Romans</h3><span class="shelf__count mono">4 livres</span></div>
+            <ul class="shelf__row">
+              <li><figure class="book" style="--r:1deg"><img src="assets/img/web/intuitio.webp" alt="Roman : Intuitio" width="480" height="720" loading="lazy"><figcaption>Intuitio</figcaption></figure></li>
+              <li><figure class="book" style="--r:-2deg"><img src="assets/img/web/homme-qui-voulait-etre-heureux.webp" alt="Roman : L’homme qui voulait être heureux" width="480" height="720" loading="lazy"><figcaption>L’homme qui voulait être heureux</figcaption></figure></li>
+              <li><figure class="book" style="--r:2deg"><img src="assets/img/web/un-monde-presque-parfait.webp" alt="Roman : Un monde presque parfait" width="480" height="720" loading="lazy"><figcaption>Un monde presque parfait</figcaption></figure></li>
+              <li><figure class="book" style="--r:-1.5deg"><img src="assets/img/web/le-reveil.webp" alt="Roman : Le réveil" width="480" height="720" loading="lazy"><figcaption>Le réveil</figcaption></figure></li>
+            </ul>
+            <div class="shelf__plank stripes" aria-hidden="true"></div>
+          </div>
+
+          <div class="shelf k3" data-reveal>
+            <div class="shelf__head"><h3 class="shelf__name">Films &amp; séries</h3><span class="shelf__count mono">5 titres</span></div>
+            <ul class="shelf__row">
+              <li><figure class="book" style="--r:-1.5deg"><img src="assets/img/web/insaisissables.webp" alt="Film : Insaisissables" width="480" height="720" loading="lazy"><figcaption>Insaisissables</figcaption></figure></li>
+              <li><figure class="book" style="--r:2deg"><img src="assets/img/web/intouchables.webp" alt="Film : Intouchables" width="480" height="720" loading="lazy"><figcaption>Intouchables</figcaption></figure></li>
+              <li><figure class="book" style="--r:-2.5deg"><img src="assets/img/web/lamour-ouf.webp" alt="Film : L’amour ouf" width="480" height="720" loading="lazy"><figcaption>L’amour ouf</figcaption></figure></li>
+              <li><figure class="book" style="--r:1deg"><img src="assets/img/web/the-social-network.webp" alt="Film : The Social Network" width="480" height="720" loading="lazy"><figcaption>The Social Network</figcaption></figure></li>
+              <li><figure class="book" style="--r:-1deg"><img src="assets/img/web/lupin.webp" alt="Série : Lupin" width="480" height="720" loading="lazy"><figcaption>Lupin (série)</figcaption></figure></li>
+            </ul>
+            <div class="shelf__plank stripes" aria-hidden="true"></div>
+          </div>
+
+          <div class="shelf k1" data-reveal>
+            <div class="shelf__head"><h3 class="shelf__name">Anime</h3><span class="shelf__count mono">5 séries</span></div>
+            <ul class="shelf__row">
+              <li><figure class="book" style="--r:2deg"><img src="assets/img/web/seven-deadly-sins.webp" alt="Anime : Seven Deadly Sins" width="480" height="720" loading="lazy"><figcaption>Seven Deadly Sins</figcaption></figure></li>
+              <li><figure class="book" style="--r:-1.5deg"><img src="assets/img/web/dreamland.webp" alt="Anime : Dreamland" width="480" height="720" loading="lazy"><figcaption>Dreamland</figcaption></figure></li>
+              <li><figure class="book" style="--r:1deg"><img src="assets/img/web/dragon-ball-z.webp" alt="Anime : Dragon Ball Z" width="480" height="720" loading="lazy"><figcaption>Dragon Ball Z</figcaption></figure></li>
+              <li><figure class="book" style="--r:-2deg"><img src="assets/img/web/kurokos-basket.webp" alt="Anime : Kuroko’s Basket" width="480" height="720" loading="lazy"><figcaption>Kuroko’s Basket</figcaption></figure></li>
+              <li><figure class="book" style="--r:2.5deg"><img src="assets/img/web/food-wars.webp" alt="Anime : Food Wars" width="480" height="720" loading="lazy"><figcaption>Food Wars</figcaption></figure></li>
+            </ul>
+            <div class="shelf__plank stripes" aria-hidden="true"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Boîte à outils ===== -->
+    <section class="section" id="outils" aria-labelledby="outils-title" style="padding-top:0">
+      <div class="wrap">
+        <header class="section-head section-head--split">
+          <div>
+            <p class="eyebrow k2" data-reveal>Dans mon sac</p>
+            <h2 class="h2" id="outils-title" data-split>Ma boîte <em>à outils</em></h2>
+          </div>
+          <p class="lead" data-reveal>Compétences, logiciels, langues&nbsp;: ce que j’apporte dans votre équipe dès le premier jour.</p>
+        </header>
+
+        <div class="bento">
+          <article class="tile tile--skills stripes k3" data-reveal>
+            <p class="tile__kicker">Compétences</p>
+            <h3 class="tile__title">Ce que je sais faire</h3>
+            <ul class="skill-list">
+              <li>Vente <span>Terrain</span></li>
+              <li>Communication <span>Oral &amp; écrit</span></li>
+              <li>Marketing digital <span>Réseaux · SEO</span></li>
+              <li>E-business <span>Shopify</span></li>
+              <li>Entrepreneuriat <span>Projet IA</span></li>
+            </ul>
+          </article>
+
+          <article class="tile tile--tools" data-reveal style="--d:.05s">
+            <p class="tile__kicker">Logiciels</p>
+            <h3 class="tile__title">Mes outils</h3>
+            <ul class="tools">
+              <li class="tool k4"><b>S</b>Shopify</li>
+              <li class="tool k6"><b>C</b>Canva</li>
+              <li class="tool k1"><b>Cc</b>CapCut</li>
+              <li class="tool k5"><b>M</b>Metricool</li>
+              <li class="tool k3"><b>GA</b>Google Analytics</li>
+              <li class="tool k4"><b>X</b>Excel</li>
+              <li class="tool k2"><b>W</b>Word</li>
+              <li class="tool k7"><b>Wx</b>Wix</li>
+              <li class="tool k6"><b>Cl</b>Claude</li>
+            </ul>
+          </article>
+
+          <article class="tile tile--langs k2" data-reveal style="--d:.1s">
+            <p class="tile__kicker">Langues</p>
+            <div class="langs" data-reveal>
+              <div class="lang"><p class="lang__top">Français <span>Natif</span></p><div class="lang__bar"><i style="--w:100%"></i></div></div>
+              <div class="lang"><p class="lang__top">Anglais <span>Professionnel</span></p><div class="lang__bar"><i style="--w:78%"></i></div></div>
+            </div>
+          </article>
+
+          <article class="tile tile--quality k7" data-reveal style="--d:.15s">
+            <p class="tile__kicker">Savoir-être</p>
+            <p class="tile__title">Je suis<br><span class="rotator" data-rotator><span>organisé</span><span>autonome</span><span>créatif</span><span>persévérant</span></span></p>
+          </article>
+
+          <article class="tile tile--clock stripes k5" data-reveal>
+            <p class="tile__kicker">Il est actuellement, à Annecy</p>
+            <div class="tile__row">
+              <p class="clock" data-annecy-time>--<span>:</span>--</p>
+              <p class="mono">Annecy, Haute-Savoie<br>disponible pour un échange</p>
+            </div>
+            <span class="tile__deco" aria-hidden="true"></span>
+          </article>
+
+          <article class="tile tile--drive k4" data-reveal style="--d:.05s">
+            <p class="tile__kicker">Mobilité</p>
+            <div class="tile__row">
+              <p class="tile__title">Permis B<br>&amp; véhiculé</p>
+              <svg class="tile__car" viewBox="0 0 64 40" aria-hidden="true"><path d="M6 28V20l6-9h26l10 9h8a4 4 0 0 1 4 4v4z"/><circle cx="17" cy="30" r="5"/><circle cx="46" cy="30" r="5"/><path d="M16 12l-4 8h13v-8zM29 12v8h15l-8-8z"/></svg>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Formulaire ===== -->
+    <section class="section" id="ecrire" aria-labelledby="ecrire-title" style="padding-top:0">
+      <div class="wrap contact__grid">
+        <div class="contact__intro">
+          <p class="eyebrow k7" data-reveal>Écrire un message</p>
+          <h2 class="h2" id="ecrire-title" data-split>Une passe <em>décisive&nbsp;?</em></h2>
+          <p class="lead" data-reveal>Une offre d’alternance, une question, un projet&nbsp;: laissez-moi un message, je vous réponds rapidement.</p>
+          <ul class="tags" data-reveal><li>Alternance 12 mois</li><li>Commerce</li><li>Marketing digital</li><li>Annecy et alentours</li></ul>
+        </div>
+
+        <form class="form" data-form action="https://formsubmit.co/mbaudet967@gmail.com" method="POST" data-reveal>
+          <input type="hidden" name="_subject" value="Nouveau message depuis le portfolio">
+          <input type="hidden" name="_captcha" value="false">
+          <input type="hidden" name="_template" value="table">
+          <input type="hidden" name="_next" value="https://mael.baudet.workers.dev/plus.html?merci=1#ecrire">
+          <input type="text" name="_honey" class="sr-only" tabindex="-1" autocomplete="off" aria-hidden="true">
+          <div class="form__row">
+            <label class="field"><input type="text" name="Prénom" autocomplete="given-name" placeholder=" "><span>Prénom</span></label>
+            <label class="field"><input type="text" name="Nom" autocomplete="family-name" placeholder=" "><span>Nom</span></label>
+          </div>
+          <div class="form__row">
+            <label class="field"><input type="email" name="email" autocomplete="email" required placeholder=" "><span>E-mail *</span></label>
+            <label class="field"><input type="text" name="Entreprise" autocomplete="organization" placeholder=" "><span>Entreprise</span></label>
+          </div>
+          <label class="field"><textarea name="Message" rows="5" required placeholder=" "></textarea><span>Message *</span></label>
+          <div class="form__foot">
+            <p class="form__status" role="status" aria-live="polite">* champs obligatoires</p>
+            <button class="btn btn--ink form__submit" type="submit" data-magnetic>Envoyer <span class="arrow" aria-hidden="true">→</span></button>
+          </div>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer" id="contact">
+    <div class="wrap">
+      <p class="eyebrow k4" data-reveal>Une alternance à pourvoir ?</p>
+      <h2 class="footer__title" data-reveal>On en <em>parle</em>&nbsp;?</h2>
+      <div class="footer__row">
+        <p class="footer__text" data-reveal>Je réponds vite, plus vite qu’une contre-attaque. Écrivez-moi, appelez-moi ou téléchargez mon CV.</p>
+        <div class="footer__actions" data-reveal style="--d:.1s">
+          <button class="btn btn--ink copy" type="button" data-copy="mbaudet967@gmail.com" data-magnetic>mbaudet967@gmail.com <span class="copy__hint">Copier</span></button>
+          <a class="btn" href="tel:+33767303140" data-magnetic>+33 7 67 30 31 40</a>
+          <a class="btn" href="assets/CV_Maël_BAUDET_alternance.pdf" target="_blank" rel="noopener" data-magnetic>CV <small>PDF</small></a>
+          <div class="socials">
+            <a href="https://www.linkedin.com/in/ma%C3%ABlbaudet/" target="_blank" rel="noopener" aria-label="LinkedIn"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.55v-5.57c0-1.33-.03-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.47-.9 1.63-1.85 3.36-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.72v20.55C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.72C24 .77 23.2 0 22.22 0z"/></svg></a>
+            <a href="https://www.instagram.com/mael.baudet/" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><rect x="2.5" y="2.5" width="19" height="19" rx="5.5"/><circle cx="12" cy="12" r="4.3"/><circle cx="17.6" cy="6.4" r=".9" fill="currentColor" stroke="none"/></svg></a>
+          </div>
+        </div>
+      </div>
+      <div class="footer__bottom">
+        <span>© <span data-year>2026</span> Maël Baudet — Annecy, Haute-Savoie</span>
+        <button class="motion" type="button" data-motion aria-pressed="true"><span class="motion__switch" aria-hidden="true"></span>Animations&nbsp;: <b data-motion-label>activées</b></button>
+        <a class="totop" href="#top"><span class="ball" aria-hidden="true"></span>Retour en haut</a>
+      </div>
+    </div>
+    <div class="footer__stripes seven" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+  </footer>
+
+  <div class="toast" role="status" aria-live="polite"></div>
+</body>
+</html>

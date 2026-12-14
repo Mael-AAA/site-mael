@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="fr" data-page="formation">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Formation — Maël Baudet</title>
+  <meta name="description" content="La formation de Maël Baudet : BUT Techniques de commercialisation à l’IUT d’Annecy, semestre d’échange au Cégep de Rimouski (Québec), bac maths-SES.">
+  <meta name="theme-color" content="#ffffff">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="fr_FR">
+  <meta property="og:title" content="Formation — Maël Baudet">
+  <meta property="og:description" content="Trois écoles, deux pays, une trajectoire : d’Annecy au Québec.">
+  <meta property="og:image" content="https://mael.baudet.workers.dev/assets/img/web/portrait.webp">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700..900&family=Geist:wght@400..700&family=Geist+Mono:wght@500;600&family=Instrument+Serif:ital@0;1&display=swap">
+  <link rel="stylesheet" href="assets/styles.css">
+  <script>
+    (function (h) {
+      h.classList.add('js');
+      // Mouvement réduit : réglage de l'appareil, sauf choix contraire du visiteur (bouton « Animations »)
+      var calm = !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
+      try { var m = localStorage.getItem('mb-motion'); if (m === 'on') calm = false; else if (m === 'off') calm = true; } catch (e) {}
+      if (calm) h.classList.add('calm');
+      try {
+        if (!calm && sessionStorage.getItem('mb-transition')) h.classList.add('is-arriving');
+        else if (!calm && !sessionStorage.getItem('mb-intro')) h.classList.add('is-intro');
+      } catch (e) {}
+      setTimeout(function () { if (!window.__mb) { h.classList.add('fallback', 'is-ready'); h.classList.remove('is-intro', 'is-arriving'); } }, 4000);
+    })(document.documentElement);
+  </script>
+  <script src="assets/main.js" defer></script>
+  <script>
+    (function () {
+      var h = location.hostname;
+      if (!h || h === 'localhost' || /^(127\.|192\.168\.|10\.)/.test(h)) return;
+      var s = document.createElement('script'); s.async = true;
+      s.src = 'https://www.googletagmanager.com/gtag/js?id=G-GEMMM2HY99'; document.head.appendChild(s);
+      window.dataLayer = window.dataLayer || []; window.gtag = function () { dataLayer.push(arguments); };
+      gtag('js', new Date()); gtag('config', 'G-GEMMM2HY99');
+    })();
+  </script>
+</head>
+<body id="top">
+  <a class="skip" href="#main">Aller au contenu</a>
+
+  <div class="curtain" aria-hidden="true">
+    <div class="curtain__panels seven"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+    <div class="curtain__intro">
+      <p class="curtain__name"><span>Maël</span><span>Baudet</span></p>
+      <p class="curtain__count">24</p>
+    </div>
+  </div>
+  <div class="progress" aria-hidden="true"></div>
+
+  <header class="nav" id="nav">
+    <a class="logo" href="index.html" aria-label="Maël Baudet, accueil">
+      <span class="logo__mark seven" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
+      <span class="logo__text">Maël Baudet</span>
+    </a>
+    <nav class="nav__links" aria-label="Navigation principale">
+      <a class="nav__link k1" href="experience.html" data-roll>Expérience</a>
+      <a class="nav__link k5" href="formation.html" data-roll>Formation</a>
+      <a class="nav__plus" href="plus.html" aria-label="Le plus : mini-jeu, passions, étagère, contact" data-cursor="Le +" data-cursor-color="var(--c6)">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v18M3 12h18" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg>
+      </a>
+    </nav>
+    <a class="btn btn--ink nav__cta" href="#contact" data-magnetic>Contact</a>
+    <button class="burger" type="button" aria-expanded="false" aria-controls="menu" aria-label="Ouvrir le menu"><span></span><span></span></button>
+  </header>
+
+  <div class="menu" id="menu">
+    <div class="menu__panels seven" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+    <nav class="menu__list" aria-label="Menu">
+      <a class="menu__link" href="index.html" style="--i:0"><small>00</small>Accueil</a>
+      <a class="menu__link" href="experience.html" style="--i:1"><small>01</small>Expérience</a>
+      <a class="menu__link" href="formation.html" style="--i:2"><small>02</small>Formation</a>
+      <a class="menu__link" href="plus.html" style="--i:3"><small>03</small>Le +</a>
+      <a class="menu__link" href="#contact" style="--i:4"><small>04</small>Contact</a>
+    </nav>
+    <div class="menu__foot">
+      <a class="chip" href="mailto:mbaudet967@gmail.com">mbaudet967@gmail.com</a>
+      <a class="chip" href="assets/CV_Maël_BAUDET_alternance.pdf" target="_blank" rel="noopener">CV · PDF</a>
+    </div>
+  </div>
+
+  <div class="cursor" aria-hidden="true"><div class="cursor__ring"><span class="cursor__label"></span></div></div>
+
+  <main id="main">
+
+    <!-- ===== En-tête ===== -->
+    <section class="page-hero k5" aria-labelledby="page-title">
+      <div class="wrap">
+        <p class="eyebrow" data-hero style="--d:.1s">Chapitre 02 — Le parcours</p>
+        <h1 class="page-hero__title display playful" id="page-title" data-chars>Formation</h1>
+        <div class="page-hero__row">
+          <p class="lead" data-hero style="--d:.65s">Un bac maths-SES, un BUT Techniques de commercialisation et un semestre au Québec&nbsp;: un parcours qui mêle commerce, marketing digital et goût du large.</p>
+          <ul class="page-hero__meta" data-hero style="--d:.75s">
+            <li><b>03</b> écoles</li>
+            <li><b>02</b> pays</li>
+            <li><b>2024</b> → 2027</li>
+          </ul>
+        </div>
+      </div>
+      <div class="page-band seven" aria-hidden="true"><i></i><i></i><i></i><i></i><i class="is-me"></i><i></i><i></i></div>
+    </section>
+
+    <!-- ===== Le parcours : un tracé que le ballon suit ===== -->
+    <section class="section" aria-labelledby="parcours-title" style="padding-top:clamp(3rem, 7vw, 6rem)">
+      <div class="wrap">
+        <header class="section-head section-head--split">
+          <div>
+            <p class="eyebrow k5" data-reveal>Le parcours</p>
+            <h2 class="h2" id="parcours-title" data-split>Trois écoles, <em>une trajectoire</em></h2>
+          </div>
+          <p class="lead" data-reveal>Faites défiler&nbsp;: le ballon suit le tracé, d’Annecy jusqu’au Québec… et jusqu’à la prochaine étape.</p>
+        </header>
+
+        <div class="path" data-path>
+          <svg class="path__svg" aria-hidden="true" focusable="false">
+            <defs>
+              <linearGradient id="path-grad" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="1000">
+                <stop offset="0" style="stop-color: var(--c1)"/>
+                <stop offset=".1667" style="stop-color: var(--c2)"/>
+                <stop offset=".3333" style="stop-color: var(--c3)"/>
+                <stop offset=".5" style="stop-color: var(--c4)"/>
+                <stop offset=".6667" style="stop-color: var(--c5)"/>
+                <stop offset=".8333" style="stop-color: var(--c6)"/>
+                <stop offset="1" style="stop-color: var(--c7)"/>
+              </linearGradient>
+            </defs>
+            <path class="path__ghost" d="M0 0"/>
+            <path class="path__line" d="M0 0" stroke="url(#path-grad)"/>
+            <g class="path__ball">
+              <circle r="15" fill="#d6504c" stroke="#121118" stroke-width="2.5"/>
+              <path d="M-15 0H15M0-15V15M-10.4-10.8Q-4 0-10.4 10.8M10.4-10.8Q4 0 10.4 10.8" fill="none" stroke="#121118" stroke-width="2"/>
+            </g>
+          </svg>
+
+          <article class="station k3" data-bg="Bac">
+            <span class="station__marker" aria-hidden="true"></span>
+            <div class="station__card" data-reveal>
+              <div class="station__band stripes" aria-hidden="true"></div>
+              <div class="station__inner">
+                <p class="station__year">2024</p>
+                <h3 class="station__title">Baccalauréat général</h3>
+                <p class="station__school">Lycée Charles Baudelaire · Annecy</p>
+                <p class="station__text">Spécialités mathématiques et sciences économiques et sociales&nbsp;: les chiffres et l’économie, déjà.</p>
+                <ul class="tags"><li>Mathématiques</li><li>SES</li></ul>
+              </div>
+              <img class="station__logo" src="assets/img/web/baudelaire.webp" alt="" width="70" height="70" loading="lazy">
+            </div>
+          </article>
+
+          <article class="station k5" data-bg="BUT">
+            <span class="station__marker" aria-hidden="true"></span>
+            <div class="station__card" data-reveal>
+              <div class="station__band stripes" aria-hidden="true"></div>
+              <div class="station__inner">
+                <p class="station__year">2024 → 27</p>
+                <h3 class="station__title">BUT Techniques de commercialisation</h3>
+                <p class="station__school">IUT d’Annecy · Université Savoie Mont Blanc</p>
+                <p class="station__text">Parcours marketing digital, e-business et entrepreneuriat&nbsp;: vente, négociation, études de marché, projets en équipe… et beaucoup de terrain.</p>
+                <ul class="tags"><li>Marketing digital</li><li>E-business</li><li>Entrepreneuriat</li><li>En cours</li></ul>
+              </div>
+              <img class="station__logo" src="assets/img/web/usmb.webp" alt="" width="70" height="70" loading="lazy">
+            </div>
+          </article>
+
+          <article class="station k2" data-bg="Québec">
+            <span class="station__marker" aria-hidden="true"></span>
+            <div class="station__card" data-reveal>
+              <div class="station__band stripes" aria-hidden="true"></div>
+              <div class="station__inner">
+                <p class="station__year">2026</p>
+                <h3 class="station__title">Techniques d’administration et de gestion</h3>
+                <p class="station__school">Cégep de Rimouski · Québec</p>
+                <p class="station__text">Un semestre d’échange de janvier à juin, spécialisé en marketing et stratégies commerciales. Nouveaux cours, nouvel accent, et beaucoup de neige.</p>
+                <ul class="tags"><li>Échange</li><li>Marketing</li><li>Stratégies commerciales</li></ul>
+              </div>
+              <img class="station__logo" src="assets/img/web/rimouski.webp" alt="" width="70" height="70" loading="lazy">
+            </div>
+          </article>
+
+          <article class="station station--next k4" data-bg="?">
+            <span class="station__marker" aria-hidden="true"></span>
+            <div class="station__card" data-reveal>
+              <div class="station__band stripes" aria-hidden="true"></div>
+              <div class="station__inner">
+                <p class="station__year">La suite&nbsp;?</p>
+                <h3 class="station__title">Alternance · 12 mois</h3>
+                <p class="station__school">Dans votre entreprise&nbsp;?</p>
+                <p class="station__text">Commerce, marketing, e-business&nbsp;: je cherche l’équipe avec qui mettre tout ça en pratique, au quotidien.</p>
+                <a class="btn btn--ink" href="#contact" data-magnetic>Parlons-en <span class="arrow" aria-hidden="true">→</span></a>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Escale au Québec ===== -->
+    <section class="section exchange" aria-labelledby="quebec-title" style="padding-top:0">
+      <div class="wrap">
+        <header class="section-head section-head--split">
+          <div>
+            <p class="eyebrow k2" data-reveal>Escale — semestre d’échange</p>
+            <h2 class="h2" id="quebec-title" data-split>Destination <em>Québec</em></h2>
+          </div>
+          <p class="lead" data-reveal>De janvier à juin 2026, j’ai troqué le lac d’Annecy contre le Saint-Laurent. Compostez le billet&nbsp;!</p>
+        </header>
+
+        <div class="pass" data-pass data-reveal>
+          <div class="pass__main">
+            <p class="pass__head"><span>Carte d’embarquement</span><span>Vol MB 2026 · 6 mois</span></p>
+            <div class="pass__route">
+              <p class="pass__code"><b>NCY</b><span>Annecy</span></p>
+              <svg class="pass__arc" viewBox="0 0 320 110" aria-hidden="true" focusable="false">
+                <path id="pass-arc" class="arc" d="M12 92Q160-26 308 92"/>
+                <text x="160" y="106" text-anchor="middle">5 417 km · 6 h de décalage</text>
+                <g class="plane">
+                  <path d="M-11-1.6H7C10-1.6 12-.6 12 0S10 1.6 7 1.6H-11ZM-1-1.6-6-9H-2.5L4-1.6ZM-1 1.6-6 9H-2.5L4 1.6ZM-11-1.6-13-5.5H-10.5L-8-1.6ZM-11 1.6-13 5.5H-10.5L-8 1.6Z"/>
+                  <animateMotion dur="6s" repeatCount="indefinite" rotate="auto"><mpath href="#pass-arc"/></animateMotion>
+                </g>
+              </svg>
+              <p class="pass__code"><b>YXK</b><span>Rimouski</span></p>
+            </div>
+            <dl class="pass__fields">
+              <div><dt>Passager</dt><dd>Baudet / Maël</dd></div>
+              <div><dt>Départ</dt><dd>Janv. 2026</dd></div>
+              <div><dt>Retour</dt><dd>Juin 2026</dd></div>
+              <div><dt>Classe</dt><dd>Échange</dd></div>
+            </dl>
+            <p class="stamp" aria-hidden="true">Bon voyage</p>
+          </div>
+          <div class="pass__stub">
+            <dl>
+              <div><dt>Siège</dt><dd>24B</dd></div>
+              <div><dt>Porte</dt><dd>QC-26</dd></div>
+              <div><dt>Bagage</dt><dd>1 ballon</dd></div>
+            </dl>
+            <div class="barcode" aria-hidden="true"></div>
+            <button class="btn btn--ink pass__tear" type="button" data-tear aria-pressed="false">Composter <span aria-hidden="true">✂</span></button>
+          </div>
+        </div>
+
+        <div class="exchange__grid">
+          <div class="exchange__text">
+            <p class="lead" data-reveal>Six mois à Rimouski, au bord du Saint-Laurent&nbsp;: des cours de marketing et de stratégies commerciales, un café étudiant à faire tourner, et des escapades jusqu’à la côte Ouest.</p>
+            <ul class="facts" data-reveal>
+              <li class="fact stripes k2"><b>6</b><span>mois au Québec</span></li>
+              <li class="fact stripes k5"><b>5 417</b><span>km depuis Annecy</span></li>
+              <li class="fact stripes k6"><b>6 h</b><span>de décalage horaire</span></li>
+            </ul>
+          </div>
+          <div class="polaroids" data-polaroids tabindex="0" role="button" aria-label="Photos du voyage : afficher la suivante" data-cursor="Suivante" data-cursor-color="var(--c2)">
+            <figure class="polaroid" style="--rot:-3deg"><img src="assets/img/web/moi-voyageur.webp" alt="Maël en voyage, sur un port de la côte Ouest" width="1600" height="1200" loading="lazy"><figcaption>Escapade sur la côte Ouest</figcaption></figure>
+            <figure class="polaroid" style="--rot:4deg"><img src="assets/img/web/coucher-soleil-vancouver.webp" alt="Coucher de soleil sur Vancouver" width="1800" height="1350" loading="lazy"><figcaption>Vancouver, à la tombée du jour</figcaption></figure>
+            <figure class="polaroid" style="--rot:-1deg"><img src="assets/img/web/paysage-hiver.webp" alt="Paysage enneigé au coucher du soleil" width="1536" height="1024" loading="lazy"><figcaption>L’hiver québécois</figcaption></figure>
+            <p class="polaroids__hint mono" aria-hidden="true">Cliquez sur la pile ↺</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Ce que j'apprends : cartes empilées ===== -->
+    <section class="section" aria-labelledby="matieres-title" style="padding-top:0">
+      <div class="wrap">
+        <header class="section-head section-head--split">
+          <div>
+            <p class="eyebrow k6" data-reveal>Dans le sac de sport</p>
+            <h2 class="h2" id="matieres-title" data-split>Ce que j’y <em>apprends</em></h2>
+          </div>
+          <p class="lead" data-reveal>Quatre disciplines au cœur de mon BUT, qui s’empilent au fil du défilement.</p>
+        </header>
+
+        <div class="stack">
+          <article class="stack__card stripes k6" style="--i:0">
+            <span class="stack__num" aria-hidden="true">01</span>
+            <div>
+              <h3 class="stack__title">Marketing digital</h3>
+              <p>Réseaux sociaux, contenus, référencement, analyse des performances&nbsp;: faire connaître une marque là où se trouvent ses clients.</p>
+              <ul class="tags"><li>Canva</li><li>CapCut</li><li>Metricool</li><li>Google Analytics</li></ul>
+            </div>
+            <ul class="stack__list">
+              <li>Stratégie de contenus <span aria-hidden="true">✓</span></li>
+              <li>Réseaux sociaux <span aria-hidden="true">✓</span></li>
+              <li>Référencement (SEO) <span aria-hidden="true">✓</span></li>
+              <li>Analyse des données <span aria-hidden="true">✓</span></li>
+            </ul>
+          </article>
+
+          <article class="stack__card stripes k3" style="--i:1">
+            <span class="stack__num" aria-hidden="true">02</span>
+            <div>
+              <h3 class="stack__title">E-business</h3>
+              <p>Créer et faire vivre une boutique en ligne&nbsp;: catalogue, fiches produits, parcours client et conversion.</p>
+              <ul class="tags"><li>Shopify</li><li>Wix</li><li>Google Analytics</li></ul>
+            </div>
+            <ul class="stack__list">
+              <li>Boutique en ligne <span aria-hidden="true">✓</span></li>
+              <li>Fiches produits <span aria-hidden="true">✓</span></li>
+              <li>Parcours client <span aria-hidden="true">✓</span></li>
+              <li>Conversion <span aria-hidden="true">✓</span></li>
+            </ul>
+          </article>
+
+          <article class="stack__card stripes k4" style="--i:2">
+            <span class="stack__num" aria-hidden="true">03</span>
+            <div>
+              <h3 class="stack__title">Entrepreneuriat</h3>
+              <p>Monter un projet de A à Z&nbsp;: étude de marché, prospection, modèle économique, pitch. Mon projet d’IA vocale en est le terrain d’essai.</p>
+              <ul class="tags"><li>Prospection</li><li>Modèle économique</li><li>Pitch</li></ul>
+            </div>
+            <ul class="stack__list">
+              <li>Étude de marché <span aria-hidden="true">✓</span></li>
+              <li>Prospection <span aria-hidden="true">✓</span></li>
+              <li>Modèle économique <span aria-hidden="true">✓</span></li>
+              <li>Pitch <span aria-hidden="true">✓</span></li>
+            </ul>
+          </article>
+
+          <article class="stack__card stripes k2" style="--i:3">
+            <span class="stack__num" aria-hidden="true">04</span>
+            <div>
+              <h3 class="stack__title">Stratégies commerciales</h3>
+              <p>Vente, négociation et relation client&nbsp;: les fondamentaux du commerce, renforcés au Cégep de Rimouski.</p>
+              <ul class="tags"><li>Vente</li><li>Négociation</li><li>Relation client</li></ul>
+            </div>
+            <ul class="stack__list">
+              <li>Techniques de vente <span aria-hidden="true">✓</span></li>
+              <li>Négociation <span aria-hidden="true">✓</span></li>
+              <li>Relation client <span aria-hidden="true">✓</span></li>
+              <li>Plan d’action commercial <span aria-hidden="true">✓</span></li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Chapitre suivant ===== -->
+    <section class="section" style="padding-block:0" aria-label="Chapitre suivant">
+      <div class="wrap">
+        <nav class="bignav" data-bignav aria-label="Chapitre suivant">
+          <a class="bignav__row k6" href="plus.html" data-img="assets/img/web/moi-voyageur.webp" data-cursor="Entrer" data-cursor-color="var(--c6)">
+            <span class="bignav__num mono">03</span>
+            <span class="bignav__title">Le +</span>
+            <span class="bignav__desc">Chapitre suivant : mini-jeu, passions, étagère</span>
+            <span class="bignav__arrow" aria-hidden="true">→</span>
+          </a>
+        </nav>
+      </div>
+      <div class="bignav__float" aria-hidden="true"><img alt=""></div>
+    </section>
+  </main>
+
+  <footer class="footer" id="contact">
+    <div class="wrap">
+      <p class="eyebrow k4" data-reveal>Une alternance à pourvoir ?</p>
+      <h2 class="footer__title" data-reveal>On en <em>parle</em>&nbsp;?</h2>
+      <div class="footer__row">
+        <p class="footer__text" data-reveal>Je réponds vite, plus vite qu’une contre-attaque. Écrivez-moi, appelez-moi ou téléchargez mon CV.</p>
+        <div class="footer__actions" data-reveal style="--d:.1s">
+          <button class="btn btn--ink copy" type="button" data-copy="mbaudet967@gmail.com" data-magnetic>mbaudet967@gmail.com <span class="copy__hint">Copier</span></button>
+          <a class="btn" href="tel:+33767303140" data-magnetic>+33 7 67 30 31 40</a>
+          <a class="btn" href="assets/CV_Maël_BAUDET_alternance.pdf" target="_blank" rel="noopener" data-magnetic>CV <small>PDF</small></a>
+          <div class="socials">
+            <a href="https://www.linkedin.com/in/ma%C3%ABlbaudet/" target="_blank" rel="noopener" aria-label="LinkedIn"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.55v-5.57c0-1.33-.03-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.47-.9 1.63-1.85 3.36-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.72v20.55C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.72C24 .77 23.2 0 22.22 0z"/></svg></a>
+            <a href="https://www.instagram.com/mael.baudet/" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><rect x="2.5" y="2.5" width="19" height="19" rx="5.5"/><circle cx="12" cy="12" r="4.3"/><circle cx="17.6" cy="6.4" r=".9" fill="currentColor" stroke="none"/></svg></a>
+          </div>
+        </div>
+      </div>
+      <div class="footer__bottom">
+        <span>© <span data-year>2026</span> Maël Baudet — Annecy, Haute-Savoie</span>
+        <button class="motion" type="button" data-motion aria-pressed="true"><span class="motion__switch" aria-hidden="true"></span>Animations&nbsp;: <b data-motion-label>activées</b></button>
+        <a class="totop" href="#top"><span class="ball" aria-hidden="true"></span>Retour en haut</a>
+      </div>
+    </div>
+    <div class="footer__stripes seven" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+  </footer>
+
+  <div class="toast" role="status" aria-live="polite"></div>
+</body>
+</html>

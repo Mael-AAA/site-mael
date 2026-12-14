@@ -1,325 +1,373 @@
 <!DOCTYPE html>
-<html lang="fr">
+<html lang="fr" data-page="home">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Maël BAUDET — Portfolio</title>
-  <meta name="description" content="Portfolio de Maël BAUDET : formations, expériences, compétences et projets.">
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          colors: { accent: '#f7b8d4' },
-        },
-      },
-    };
-  </script>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Maël Baudet — Portfolio · Commerce &amp; marketing digital</title>
+  <meta name="description" content="Portfolio de Maël Baudet, étudiant en BUT Techniques de Commercialisation à Annecy : expériences, formation, passions. Recherche une alternance de 12 mois en commerce et marketing.">
+  <meta name="theme-color" content="#ffffff">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="fr_FR">
+  <meta property="og:title" content="Maël Baudet — Portfolio">
+  <meta property="og:description" content="Commerce, marketing digital, IA… et douze saisons de basket. Le portfolio de Maël Baudet.">
+  <meta property="og:image" content="https://mael.baudet.workers.dev/assets/img/web/portrait.webp">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=Special+Elite&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700..900&family=Geist:wght@400..700&family=Geist+Mono:wght@500;600&family=Instrument+Serif:ital@0;1&display=swap">
   <link rel="stylesheet" href="assets/styles.css">
+  <script>
+    /* Avant le premier affichage : intro (1re visite) ou rideau de transition */
+    (function (h) {
+      h.classList.add('js');
+      // Mouvement réduit : réglage de l'appareil, sauf choix contraire du visiteur (bouton « Animations »)
+      var calm = !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
+      try { var m = localStorage.getItem('mb-motion'); if (m === 'on') calm = false; else if (m === 'off') calm = true; } catch (e) {}
+      if (calm) h.classList.add('calm');
+      try {
+        if (!calm && sessionStorage.getItem('mb-transition')) h.classList.add('is-arriving');
+        else if (!calm && !sessionStorage.getItem('mb-intro')) h.classList.add('is-intro');
+      } catch (e) {}
+      setTimeout(function () { if (!window.__mb) { h.classList.add('fallback', 'is-ready'); h.classList.remove('is-intro', 'is-arriving'); } }, 4000);
+    })(document.documentElement);
+  </script>
+  <script src="assets/main.js" defer></script>
+  <script>
+    /* Google Analytics : seulement une fois en ligne (pas en local) */
+    (function () {
+      var h = location.hostname;
+      if (!h || h === 'localhost' || /^(127\.|192\.168\.|10\.)/.test(h)) return;
+      var s = document.createElement('script'); s.async = true;
+      s.src = 'https://www.googletagmanager.com/gtag/js?id=G-GEMMM2HY99'; document.head.appendChild(s);
+      window.dataLayer = window.dataLayer || []; window.gtag = function () { dataLayer.push(arguments); };
+      gtag('js', new Date()); gtag('config', 'G-GEMMM2HY99');
+    })();
+  </script>
 </head>
-<!-- Google tag (gtag.js) -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-GEMMM2HY99"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
+<body id="top">
+  <a class="skip" href="#main">Aller au contenu</a>
 
-  gtag('config', 'G-GEMMM2HY99');
-</script>
-<body id="top" class="bg-black text-white antialiased">
-
-  <!-- ===== Barre de navigation ===== -->
-  <header class="fixed top-0 inset-x-0 z-50 bg-black nav-glow">
-    <nav class="max-w-6xl mx-auto flex items-center justify-between gap-4 px-5 py-4">
-      <a href="index.html" class="font-display font-black text-2xl sm:text-3xl tracking-wide">Maël BAUDET</a>
-      <!-- Liens : ordinateur et tablette -->
-      <div class="hidden md:flex items-center gap-8">
-        <a href="projet.html" class="font-typewriter uppercase tracking-widest text-sm hover:text-accent transition-colors">Mon projet</a>
-        <a href="etagere.html" class="font-typewriter uppercase tracking-widest text-sm hover:text-accent transition-colors">Mon étagère</a>
-        <a href="index.html#contact" class="font-typewriter uppercase tracking-widest text-sm bg-accent text-black px-6 py-2 rounded-full btn-glow hover:bg-pink-300 transition-colors">Contactez-moi</a>
-      </div>
-
-      <!-- Bouton burger : mobile uniquement -->
-      <button id="burger" type="button" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="mobileMenu"
-              class="md:hidden w-10 h-10 flex flex-col items-center justify-center gap-[5px]">
-        <span class="burger-bar block w-6 h-0.5 bg-white"></span>
-        <span class="burger-bar block w-6 h-0.5 bg-white"></span>
-        <span class="burger-bar block w-6 h-0.5 bg-white"></span>
-      </button>
-    </nav>
-
-    <!-- Menu déroulant : mobile uniquement -->
-    <div id="mobileMenu" class="mobile-menu md:hidden border-t border-neutral-800">
-      <div class="px-5 py-6 flex flex-col items-start gap-6">
-        <a href="projet.html" class="font-typewriter uppercase tracking-widest text-sm hover:text-accent transition-colors">Mon projet</a>
-        <a href="etagere.html" class="font-typewriter uppercase tracking-widest text-sm hover:text-accent transition-colors">Mon étagère</a>
-        <a href="index.html#contact" class="font-typewriter uppercase tracking-widest text-sm bg-accent text-black px-6 py-2.5 rounded-full btn-glow hover:bg-pink-300 transition-colors">Contactez-moi</a>
-      </div>
+  <!-- Rideau : 7 panneaux pour l'intro et les changements de page -->
+  <div class="curtain" aria-hidden="true">
+    <div class="curtain__panels seven"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+    <div class="curtain__intro">
+      <p class="curtain__name"><span>Maël</span><span>Baudet</span></p>
+      <p class="curtain__count">24</p>
     </div>
+  </div>
+  <div class="progress" aria-hidden="true"></div>
+
+  <!-- ===== Navigation ===== -->
+  <header class="nav" id="nav">
+    <a class="logo" href="index.html" aria-label="Maël Baudet, accueil">
+      <span class="logo__mark seven" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
+      <span class="logo__text">Maël Baudet</span>
+    </a>
+    <nav class="nav__links" aria-label="Navigation principale">
+      <a class="nav__link k1" href="experience.html" data-roll>Expérience</a>
+      <a class="nav__link k5" href="formation.html" data-roll>Formation</a>
+      <a class="nav__plus" href="plus.html" aria-label="Le plus : mini-jeu, passions, étagère, contact" data-cursor="Le +" data-cursor-color="var(--c6)">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v18M3 12h18" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg>
+      </a>
+    </nav>
+    <a class="btn btn--ink nav__cta" href="#contact" data-magnetic>Contact</a>
+    <button class="burger" type="button" aria-expanded="false" aria-controls="menu" aria-label="Ouvrir le menu"><span></span><span></span></button>
   </header>
 
-  <main class="pt-[76px]">
+  <div class="menu" id="menu">
+    <div class="menu__panels seven" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+    <nav class="menu__list" aria-label="Menu">
+      <a class="menu__link" href="index.html" style="--i:0" aria-current="page"><small>00</small>Accueil</a>
+      <a class="menu__link" href="experience.html" style="--i:1"><small>01</small>Expérience</a>
+      <a class="menu__link" href="formation.html" style="--i:2"><small>02</small>Formation</a>
+      <a class="menu__link" href="plus.html" style="--i:3"><small>03</small>Le +</a>
+      <a class="menu__link" href="#contact" style="--i:4"><small>04</small>Contact</a>
+    </nav>
+    <div class="menu__foot">
+      <a class="chip" href="mailto:mbaudet967@gmail.com">mbaudet967@gmail.com</a>
+      <a class="chip" href="assets/CV_Maël_BAUDET_alternance.pdf" target="_blank" rel="noopener">CV · PDF</a>
+    </div>
+  </div>
 
-    <!-- ===== Bienvenue ===== -->
-    <section id="bienvenue" class="max-w-6xl mx-auto px-5 py-20">
-      <h1 class="font-display font-black text-5xl sm:text-6xl text-accent">Bienvenue</h1>
-      <div class="grid lg:grid-cols-[1fr_auto] gap-10 items-center mt-12">
+  <div class="cursor" aria-hidden="true"><div class="cursor__ring"><span class="cursor__label"></span></div></div>
+
+  <main id="main">
+
+    <!-- ===== Héro ===== -->
+    <section class="hero" aria-label="Présentation">
+      <div class="hero__text">
+        <p class="eyebrow k3" data-hero style="--d:.15s">Portfolio — édition 2026</p>
+        <h1 class="hero__name display playful">
+          <span class="sr-only">Maël Baudet</span>
+          <span class="line" aria-hidden="true"><span class="ch" style="--i:0">M</span><span class="ch" style="--i:1">A</span><span class="ch trema" style="--i:2">E<i class="k1"></i><i class="k5"></i></span><span class="ch" style="--i:3">L</span></span>
+          <span class="line" aria-hidden="true"><span class="ch" style="--i:4">B</span><span class="ch" style="--i:5">A</span><span class="ch" style="--i:6">U</span><span class="ch" style="--i:7">D</span><span class="ch" style="--i:8">E</span><span class="ch" style="--i:9">T</span></span>
+        </h1>
+        <p class="hero__role" data-hero style="--d:.7s"><span class="serif">Assistant commercial</span> &amp; marketing digital</p>
+        <p class="hero__intro" data-hero style="--d:.8s">Étudiant en BUT Techniques de Commercialisation à Annecy, je mêle vente, e-business et intelligence artificielle — avec l’énergie d’un meneur de jeu.</p>
+        <div class="hero__actions" data-hero style="--d:.9s">
+          <a class="btn btn--ink" href="#pitch" data-magnetic>Découvrir mon profil <span class="arrow arrow--down" aria-hidden="true">↓</span></a>
+          <a class="btn" href="assets/CV_Maël_BAUDET_alternance.pdf" target="_blank" rel="noopener" data-magnetic>Mon CV <small>PDF</small></a>
+        </div>
+        <p class="chip hero__status" data-hero style="--d:1s"><span class="dot-live" aria-hidden="true"></span>Recherche une alternance · 12 mois</p>
+      </div>
+
+      <div class="hero__visual">
+        <!-- Le portrait découpé en 7 bandes, une par couleur de l'image -->
+        <div class="slices" data-slices>
+          <button class="slice k1" type="button" style="--i:0" data-facet="0" data-cursor="Vendre" data-cursor-color="var(--c1)"><span class="slice__img" style="background-image:url('assets/img/web/portrait.webp')"></span><span class="slice__tint"></span><span class="slice__label">Vendre</span></button>
+          <button class="slice k2" type="button" style="--i:1" data-facet="1" data-cursor="Voyager" data-cursor-color="var(--c2)"><span class="slice__img" style="background-image:url('assets/img/web/portrait.webp')"></span><span class="slice__tint"></span><span class="slice__label">Voyager</span></button>
+          <button class="slice k3" type="button" style="--i:2" data-facet="2" data-cursor="Apprendre" data-cursor-color="var(--c3)"><span class="slice__img" style="background-image:url('assets/img/web/portrait.webp')"></span><span class="slice__tint"></span><span class="slice__label">Apprendre</span></button>
+          <button class="slice k4" type="button" style="--i:3" data-facet="3" data-cursor="Créer une boîte" data-cursor-color="var(--c4)"><span class="slice__img" style="background-image:url('assets/img/web/portrait.webp')"></span><span class="slice__tint"></span><span class="slice__label">Entreprendre</span></button>
+          <button class="slice k5" type="button" style="--i:4" data-facet="4" data-cursor="Jouer" data-cursor-color="var(--c5)"><span class="slice__img" style="background-image:url('assets/img/web/portrait.webp')"></span><span class="slice__tint"></span><span class="slice__label">Jouer</span></button>
+          <button class="slice k6" type="button" style="--i:5" data-facet="5" data-cursor="Créer" data-cursor-color="var(--c6)"><span class="slice__img" style="background-image:url('assets/img/web/portrait.webp')"></span><span class="slice__tint"></span><span class="slice__label">Créer</span></button>
+          <button class="slice k7" type="button" style="--i:6" data-facet="6" data-cursor="Innover" data-cursor-color="var(--c7)"><span class="slice__img" style="background-image:url('assets/img/web/portrait.webp')"></span><span class="slice__tint"></span><span class="slice__label">Innover</span></button>
+        </div>
+        <p class="hero__caption mono" data-hero style="--d:1.1s">7 couleurs, 1 seul joueur — survolez une bande</p>
+      </div>
+
+      <a class="hero__scroll mono" href="#pitch"><span class="ball" aria-hidden="true"></span>Défiler</a>
+    </section>
+
+    <!-- ===== En deux mots ===== -->
+    <section class="section pitch" id="pitch">
+      <div class="wrap pitch__grid">
         <div>
-          <h2 class="font-display font-bold text-2xl sm:text-3xl">Je m'appelle Maël BAUDET</h2>
-          <p class="mt-10 max-w-xl text-lg leading-relaxed">
-            En navigant sur ce site, vous aurez un aperçu de qui je suis :
-            mes compétences, mes expériences, ma personnalité, et bien plus encore...
-          </p>
-          <div class="mt-12 flex flex-col items-center gap-4">
-            <a href="assets/CV_Maël_BAUDET_alternance.pdf" target="_blank" class="border border-neutral-400 rounded-full px-8 py-3 hover:border-accent hover:text-accent transition-colors">Mon CV</a>
-          </div>
+          <p class="eyebrow k3" data-reveal>En deux mots</p>
+          <p class="pitch__text" data-scrub>Je m’appelle Maël. J’aime <mark class="k1">vendre</mark>, <mark class="k3">raconter des marques</mark> sur le web et <mark class="k6">bâtir des projets</mark> avec l’IA. Après six mois au <mark class="k2">Québec</mark> et douze saisons de <mark class="k5">basket</mark>, je cherche une <mark class="k4">alternance</mark> où mouiller le maillot.</p>
         </div>
-        <img src="assets/img/paysage-hiver.png" alt="Paysage d'hiver au Québec" class="img-bw w-full max-w-sm justify-self-center lg:justify-self-end">
+        <figure class="pitch__photo" data-reveal style="--d:.15s">
+          <img src="assets/img/web/moi-bibliotheque.webp" alt="Maël Baudet, souriant, dans les rayons d’une librairie" width="1200" height="1600" loading="lazy">
+          <figcaption>Mon habitat naturel&nbsp;: une librairie.</figcaption>
+          <div class="badge" aria-hidden="true">
+            <svg viewBox="0 0 128 128"><defs><path id="badge-path" d="M64 64m-49 0a49 49 0 1 1 98 0a49 49 0 1 1-98 0"/></defs><text><textPath href="#badge-path" textLength="306" lengthAdjust="spacing">Alternance · Commerce · Marketing ·</textPath></text></svg>
+            <span class="ball"></span>
+          </div>
+        </figure>
       </div>
     </section>
 
-    <!-- ===== Héro : portrait + Qui suis je ===== -->
-    <section id="accueil" class="grid lg:grid-cols-2 max-w-7xl mx-auto">
-      <div class="relative min-h-[420px] lg:min-h-[720px]">
-        <img src="assets/img/portrait.png" alt="Portrait de Maël BAUDET" class="img-bw portrait-cadrage absolute inset-0 w-full h-full object-cover">
+    <!-- ===== Bandeaux croisés ===== -->
+    <div class="marquees" aria-hidden="true">
+      <div class="marquee marquee--ink" data-marquee data-speed="70">
+        <div class="marquee__track"><div class="marquee__group">
+          <span class="marquee__item k1">Recherche alternance <i></i></span>
+          <span class="marquee__item k3">Commerce <i></i></span>
+          <span class="marquee__item k4">Marketing <em>digital</em> <i></i></span>
+          <span class="marquee__item k2">E-business <i></i></span>
+          <span class="marquee__item k6">12 mois <i></i></span>
+          <span class="marquee__item k7">Annecy <i></i></span>
+        </div></div>
       </div>
-      <div class="flex flex-col gap-4 p-6 lg:p-10 justify-center">
-        <a class="border border-neutral-600 hover:border-accent transition-colors p-8 lg:p-10 block">
-          <h2 class="font-display text-4xl lg:text-5xl py-10">Qui suis je ?</h2>
-        </a>
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-          <a href="#formations" class="border border-neutral-600 hover:border-accent transition-colors p-8 block">
-            <h3 class="font-display text-2xl lg:text-3xl py-8">Mon parcours scolaire</h3>
-          </a>
-          <a href="#experiences" class="border border-neutral-600 hover:border-accent transition-colors p-8 block">
-            <h3 class="font-display text-2xl lg:text-3xl py-8">Quelques expériences</h3>
-          </a>
-          <a href="#competences" class="border border-neutral-600 hover:border-accent transition-colors p-8 block">
-            <h3 class="font-display text-2xl lg:text-3xl py-8">Quelques compétences</h3>
-          </a>
-          <a href="#interets" class="border border-neutral-600 hover:border-accent transition-colors p-8 block">
-            <h3 class="font-display text-2xl lg:text-3xl py-8">Mes centres d'intérêt</h3>
-          </a>
-        </div>
-        <a href="#contact" class="bg-accent text-black p-6 flex items-center gap-4 hover:bg-pink-300 transition-colors">
-          <svg xmlns="http://www.w3.org/2000/svg" class="w-9 h-9" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M21.75 6.75v10.5a2.25 2.25 0 0 1-2.25 2.25h-15a2.25 2.25 0 0 1-2.25-2.25V6.75m19.5 0A2.25 2.25 0 0 0 19.5 4.5h-15a2.25 2.25 0 0 0-2.25 2.25m19.5 0v.243a2.25 2.25 0 0 1-1.07 1.916l-7.5 4.615a2.25 2.25 0 0 1-2.36 0L3.32 8.91a2.25 2.25 0 0 1-1.07-1.916V6.75"/>
-          </svg>
-          <span class="font-display text-3xl">Contact</span>
-        </a>
+      <div class="marquee marquee--stripes stripes k3" data-marquee data-speed="55" data-dir="right">
+        <div class="marquee__track"><div class="marquee__group">
+          <span class="marquee__item k1">Vendre <i></i></span>
+          <span class="marquee__item k2">Voyager <i></i></span>
+          <span class="marquee__item k5">Apprendre <i></i></span>
+          <span class="marquee__item k4">Entreprendre <i></i></span>
+          <span class="marquee__item k5">Jouer <i></i></span>
+          <span class="marquee__item k6">Créer <i></i></span>
+          <span class="marquee__item k7">Innover <i></i></span>
+        </div></div>
       </div>
-    </section>
+    </div>
 
-    <!-- ===== Formations ===== -->
-    <section id="formations" class="max-w-6xl mx-auto px-5 py-16 border-t border-neutral-800">
-      <h2 class="font-display font-bold text-4xl sm:text-5xl">Formations</h2>
-
-      <div class="mt-12 space-y-16 border-l border-accent/60 pl-6">
-        <div class="grid md:grid-cols-[1fr_auto] gap-8 items-start">
+    <!-- ===== Les 7 facettes ===== -->
+    <section class="section" id="facettes">
+      <div class="wrap">
+        <header class="section-head section-head--split">
           <div>
-            <span class="inline-block border border-accent text-accent px-3 py-1.5">Bachelor Universitaire de Technologie (BUT) Techniques de Commercialisation (TC)</span>
-            <p class="mt-4 leading-relaxed">
-              Spécialités : Marketing Digital, E-business et Entrepreneuriat<br>
-              Annecy - Université Savoie Mont-Blanc - IUT<br>
-              2024-2027 : deuxième année en cours
-            </p>
+            <p class="eyebrow k6" data-reveal>7 couleurs, 1 seul joueur</p>
+            <h2 class="h2" data-split>Les 7 <em>facettes</em></h2>
           </div>
-          <img src="assets/img/usmb.jpg" alt="Logo Université Savoie Mont Blanc" class="img-bw w-40 md:w-48 justify-self-center md:justify-self-end">
-        </div>
+          <p class="lead" data-reveal>Survolez, ou touchez, chaque bande de couleur&nbsp;: chacune raconte une partie de mon jeu.</p>
+        </header>
 
-        <div class="grid md:grid-cols-[1fr_auto] gap-8 items-start">
-          <div>
-            <span class="inline-block border border-accent text-accent px-3 py-1.5">Techniques d'administration et de gestion (6 mois d'étude au Canada)</span>
-            <p class="mt-4 leading-relaxed">
-              Spécialités : Marketing et stratégies commerciales<br>
-              Québec - Collège de Rimouski<br>
-              janv. 2026 – juin 2026
-            </p>
-          </div>
-          <img src="assets/img/rimouski.jpg" alt="Collège de Rimouski" class="img-bw w-40 md:w-48 justify-self-center md:justify-self-end">
-        </div>
-
-        <div class="grid md:grid-cols-[1fr_auto] gap-8 items-start">
-          <div>
-            <span class="inline-block border border-accent text-accent px-3 py-1.5">Baccalauréat Général</span>
-            <p class="mt-4 leading-relaxed">
-              Spécialités : Mathématiques, Sciences Économiques et Sociales<br>
-              Annecy - Lycée Charles Baudelaire<br>
-              2024
-            </p>
-          </div>
-          <img src="assets/img/baudelaire.jpg" alt="Lycée Charles Baudelaire" class="img-bw w-40 md:w-48 justify-self-center md:justify-self-end">
-        </div>
-      </div>
-    </section>
-
-    <!-- ===== Expériences ===== -->
-    <section id="experiences" class="max-w-6xl mx-auto px-5 py-16 border-t border-neutral-800">
-      <h2 class="font-display font-bold text-4xl sm:text-5xl">Expériences</h2>
-
-      <div class="mt-12 grid md:grid-cols-3 gap-10">
-        <article class="text-center">
-          <div class="border border-accent/70 px-6 py-3 font-typewriter tracking-widest text-neutral-300 shadow-[6px_6px_0_rgba(247,184,212,0.15)]">(Stage)</div>
-          <h3 class="font-display font-bold text-2xl sm:text-3xl mt-8">Thérapie Verte SAS</h3>
-          <p class="text-neutral-400 mt-6">juin et juillet 2025 - France, Paris</p>
-          <ul class="text-left mt-8 space-y-4 list-disc list-inside marker:text-accent">
-            <li>conception d'une boutique e-commerce</li>
-            <li>création d'une première campagne de communication</li>
-            <li>aide au développement de la marque</li>
-          </ul>
-        </article>
-
-        <article class="text-center">
-          <div class="border border-accent/70 px-6 py-3 font-typewriter tracking-widest text-neutral-300 shadow-[6px_6px_0_rgba(247,184,212,0.15)]">(Bénévolat)</div>
-          <h3 class="font-display font-bold text-2xl sm:text-3xl mt-8">Café 5e Saison</h3>
-          <p class="text-neutral-400 mt-6">janvier à juin 2026 - Canada, Rimouski</p>
-          <ul class="text-left mt-8 space-y-4 list-disc list-inside marker:text-accent">
-            <li>service au bar</li>
-            <li>aide et soutien aux étudiants</li>
-          </ul>
-        </article>
-
-        <article class="text-center">
-          <div class="border border-accent/70 px-6 py-3 font-typewriter tracking-widest text-neutral-300 shadow-[6px_6px_0_rgba(247,184,212,0.15)]">(CDD)</div>
-          <h3 class="font-display font-bold text-2xl sm:text-3xl mt-8">The Bowling Balexert</h3>
-          <p class="text-neutral-400 mt-6">juin et juillet 2023 - Suisse, Genève</p>
-          <ul class="text-left mt-8 space-y-4 list-disc list-inside marker:text-accent">
-            <li>service au bar</li>
-            <li>gestion de la caisse</li>
-            <li>contact clientèle</li>
-          </ul>
-        </article>
-      </div>
-    </section>
-
-    <!-- ===== Compétences ===== -->
-    <section id="competences" class="max-w-6xl mx-auto px-5 py-16 border-t border-neutral-800">
-      <h2 class="font-display font-bold text-4xl sm:text-5xl">Compétences</h2>
-
-      <div class="mt-12 grid md:grid-cols-2 gap-10 items-start">
-        <ul class="space-y-6 text-lg list-disc list-inside marker:text-accent">
-          <li>Maîtrise des techniques de vente</li>
-          <li>Connaissance avancée en intelligence artificielle</li>
-          <li>Création de e-business</li>
-        </ul>
-        <div class="bg-neutral-900 border border-neutral-700 p-8">
-          <h3 class="font-typewriter tracking-[0.3em] text-accent text-2xl text-center">Logiciels</h3>
-          <p class="mt-6 text-lg leading-loose">
-            Canva, Claude code, Excel, Google cloud, N8n,<br class="hidden sm:block">
-            Retell AI, Shopify, Supabase, VS code, Word...
-          </p>
-        </div>
-      </div>
-    </section>
-
-    <!-- ===== Centre d'intérêt ===== -->
-    <section id="interets" class="max-w-6xl mx-auto px-5 py-16 border-t border-neutral-800">
-      <h2 class="font-display font-bold text-4xl sm:text-5xl">Centres d'intérêt</h2>
-      <p class="mt-4 flex items-center gap-3 text-neutral-400 italic">
-        <span class="squiggle">⟅</span> Effacez le cœur avec votre souris ou votre doigt pour découvrir mes passions
-      </p>
-
-      <!-- Carte à gratter : le pinceau efface le cœur et révèle le rectangle
-           des passions (logique dans assets/main.js). Après 8 s sans peindre,
-           le cœur revient en fondu. Quatre couches superposées, de bas en
-           haut : la peinture du pinceau, le texte, le voile à effacer et la
-           copie du voile qui sert au fondu du retour. -->
-      <div id="coeurScratch" class="coeur-scratch relative max-w-2xl mx-auto mt-6">
-        <canvas id="coeurPeinture" aria-hidden="true"></canvas>
-        <p class="coeur-passions">Famille · Ikigai · Hacker · Musique · Mentalisme · Echecs · Randonné · Ski de piste · Trail · Informatique · Startup · Ski de fond · Famille · Montagne · Amis · Snowboard · Business · Reblochon · Basketball · Hypnose · Magie · Développement Personnel · Agence IA · Rêve lucide · Méditation · Intelligence Artificielle · Miel · Voyage · Lecture · Cinéma · Aviron · Escalade</p>
-        <canvas id="coeurVoile" aria-hidden="true"></canvas>
-        <canvas id="coeurRetour" class="coeur-retour" aria-hidden="true"></canvas>
-      </div>
-    </section>
-
-    <!-- ===== Contact ===== -->
-    <section id="contact" class="border-t border-neutral-800">
-      <div class="max-w-6xl mx-auto px-5 py-20">
-        <h2 class="font-display font-black text-5xl sm:text-6xl">Discutons</h2>
-
-        <div class="mt-14 grid sm:grid-cols-3 gap-10 text-center sm:text-left">
-          <div>
-            <h3 class="font-display text-accent text-2xl">Téléphone</h3>
-            <a href="tel:+33767303140" class="font-typewriter block mt-4 hover:text-accent transition-colors">+33 7 67 30 31 40</a>
-          </div>
-          <div>
-            <h3 class="font-display text-accent text-2xl">E-mail</h3>
-            <a href="mailto:mbaudet967@gmail.com" class="font-typewriter block mt-4 hover:text-accent transition-colors">mbaudet967@gmail.com</a>
-          </div>
-          <div>
-            <h3 class="font-display text-accent text-2xl">Réseaux sociaux</h3>
-            <div class="flex gap-5 mt-4 justify-center sm:justify-start">
-              <a href="https://www.linkedin.com/in/ma%C3%ABlbaudet/" target="_blank" rel="noopener" aria-label="LinkedIn" class="hover:opacity-70 transition-opacity">
-                <svg xmlns="http://www.w3.org/2000/svg" class="w-9 h-9" fill="currentColor" viewBox="0 0 24 24"><path d="M20.45 20.45h-3.55v-5.57c0-1.33-.03-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.47-.9 1.63-1.85 3.36-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.72v20.55C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.72C24 .77 23.2 0 22.22 0z"/></svg>
-              </a>
-              <a href="https://www.instagram.com/mael.baudet/" target="_blank" rel="noopener" aria-label="Instagram" class="hover:opacity-70 transition-opacity">
-                <svg xmlns="http://www.w3.org/2000/svg" class="w-9 h-9" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2.16c3.2 0 3.58.01 4.85.07 1.17.05 1.8.25 2.23.41.56.22.96.48 1.38.9.42.42.68.82.9 1.38.16.42.36 1.06.41 2.23.06 1.27.07 1.65.07 4.85s-.01 3.58-.07 4.85c-.05 1.17-.25 1.8-.41 2.23-.22.56-.48.96-.9 1.38-.42.42-.82.68-1.38.9-.42.16-1.06.36-2.23.41-1.27.06-1.65.07-4.85.07s-3.58-.01-4.85-.07c-1.17-.05-1.8-.25-2.23-.41a3.72 3.72 0 0 1-1.38-.9 3.72 3.72 0 0 1-.9-1.38c-.16-.42-.36-1.06-.41-2.23-.06-1.27-.07-1.65-.07-4.85s.01-3.58.07-4.85c.05-1.17.25-1.8.41-2.23.22-.56.48-.96.9-1.38.42-.42.82-.68 1.38-.9.42-.16 1.06-.36 2.23-.41 1.27-.06 1.65-.07 4.85-.07zM12 0C8.74 0 8.33.01 7.05.07 5.78.13 4.9.33 4.14.63a5.88 5.88 0 0 0-2.13 1.38A5.88 5.88 0 0 0 .63 4.14C.33 4.9.13 5.78.07 7.05.01 8.33 0 8.74 0 12s.01 3.67.07 4.95c.06 1.27.26 2.15.56 2.91.31.79.72 1.46 1.38 2.13a5.88 5.88 0 0 0 2.13 1.38c.76.3 1.64.5 2.91.56C8.33 23.99 8.74 24 12 24s3.67-.01 4.95-.07c1.27-.06 2.15-.26 2.91-.56a5.88 5.88 0 0 0 2.13-1.38 5.88 5.88 0 0 0 1.38-2.13c.3-.76.5-1.64.56-2.91.06-1.28.07-1.69.07-4.95s-.01-3.67-.07-4.95c-.06-1.27-.26-2.15-.56-2.91a5.88 5.88 0 0 0-1.38-2.13A5.88 5.88 0 0 0 19.86.63c-.76-.3-1.64-.5-2.91-.56C15.67.01 15.26 0 12 0zm0 5.84a6.16 6.16 0 1 0 0 12.32 6.16 6.16 0 0 0 0-12.32zM12 16a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm7.85-10.4a1.44 1.44 0 1 1-2.88 0 1.44 1.44 0 0 1 2.88 0z"/></svg>
-              </a>
+        <div class="facets" data-facets data-reveal>
+          <article class="facet stripes k1">
+            <button class="facet__btn" type="button" id="facet-1-btn" aria-expanded="false" aria-controls="facet-1"><span class="facet__num">01</span><span class="facet__name">Vendre</span></button>
+            <div class="facet__panel" id="facet-1" role="region" aria-labelledby="facet-1-btn">
+              <div class="facet__content">
+                <span class="facet__big" aria-hidden="true">01</span>
+                <div>
+                  <h3 class="facet__title">Vendre</h3>
+                  <p class="facet__text">Au comptoir d’un bowling à Genève, derrière le bar d’un café étudiant au Québec, sur une boutique en ligne à Paris&nbsp;: écouter, conseiller, conclure.</p>
+                </div>
+                <ul class="tags"><li>Relation client</li><li>Techniques de vente</li><li>Caisse</li></ul>
+              </div>
+              <figure class="facet__media facet__media--icon" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M10 16h28l-2.5 24h-23z"/><path d="M17 16v-3a7 7 0 0 1 14 0v3"/><path d="M19 28l4 4 8-8"/></svg></figure>
             </div>
-          </div>
+          </article>
+
+          <article class="facet stripes k2">
+            <button class="facet__btn" type="button" id="facet-2-btn" aria-expanded="false" aria-controls="facet-2"><span class="facet__num">02</span><span class="facet__name">Voyager</span></button>
+            <div class="facet__panel" id="facet-2" role="region" aria-labelledby="facet-2-btn">
+              <div class="facet__content">
+                <span class="facet__big" aria-hidden="true">02</span>
+                <div>
+                  <h3 class="facet__title">Voyager</h3>
+                  <p class="facet__text">Six mois au Cégep de Rimouski, une escapade sur la côte Ouest&nbsp;: partir loin m’a appris à m’adapter vite, et à aimer ça.</p>
+                </div>
+                <ul class="tags"><li>Québec</li><li>Anglais pro</li><li>Adaptabilité</li></ul>
+              </div>
+              <figure class="facet__media"><img src="assets/img/web/moi-voyageur.webp" alt="Selfie de Maël au bord de l’eau, sur la côte ouest canadienne" width="1600" height="1200" loading="lazy"></figure>
+            </div>
+          </article>
+
+          <article class="facet stripes k3">
+            <button class="facet__btn" type="button" id="facet-3-btn" aria-expanded="false" aria-controls="facet-3"><span class="facet__num">03</span><span class="facet__name">Apprendre</span></button>
+            <div class="facet__panel" id="facet-3" role="region" aria-labelledby="facet-3-btn">
+              <div class="facet__content">
+                <span class="facet__big" aria-hidden="true">03</span>
+                <div>
+                  <h3 class="facet__title">Apprendre</h3>
+                  <p class="facet__text">Toujours un livre dans le sac&nbsp;: business, psychologie, développement personnel. La curiosité reste mon meilleur outil de travail.</p>
+                </div>
+                <ul class="tags"><li>Lecture</li><li>Curiosité</li><li>Développement perso</li></ul>
+              </div>
+              <figure class="facet__media"><img src="assets/img/web/think-and-grow-rich.webp" alt="Couverture du livre Think and Grow Rich" width="480" height="684" loading="lazy"></figure>
+            </div>
+          </article>
+
+          <article class="facet stripes k4">
+            <button class="facet__btn" type="button" id="facet-4-btn" aria-expanded="false" aria-controls="facet-4"><span class="facet__num">04</span><span class="facet__name">Entreprendre</span></button>
+            <div class="facet__panel" id="facet-4" role="region" aria-labelledby="facet-4-btn">
+              <div class="facet__content">
+                <span class="facet__big" aria-hidden="true">04</span>
+                <div>
+                  <h3 class="facet__title">Entreprendre</h3>
+                  <p class="facet__text">Boutique Shopify, prospection, projet d’IA vocale&nbsp;: j’aime construire de A à Z et confronter une idée au terrain.</p>
+                </div>
+                <ul class="tags"><li>E-business</li><li>Startup</li><li>Prospection</li></ul>
+              </div>
+              <figure class="facet__media facet__media--icon" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M24 6c7 5 10 12 9 21l-5 5h-8l-5-5c-1-9 2-16 9-21z"/><circle cx="24" cy="20" r="3.5"/><path d="M15 27l-5 6 6 1M33 27l5 6-6 1M21 36l3 7 3-7"/></svg></figure>
+            </div>
+          </article>
+
+          <article class="facet stripes k5">
+            <button class="facet__btn" type="button" id="facet-5-btn" aria-expanded="false" aria-controls="facet-5"><span class="facet__num">05</span><span class="facet__name">Jouer</span></button>
+            <div class="facet__panel" id="facet-5" role="region" aria-labelledby="facet-5-btn">
+              <div class="facet__content">
+                <span class="facet__big" aria-hidden="true">05</span>
+                <div>
+                  <h3 class="facet__title">Jouer</h3>
+                  <p class="facet__text">Douze saisons de basket en club et des matchs arbitrés&nbsp;: l’esprit d’équipe, le sang-froid dans les dernières secondes, le respect des règles.</p>
+                </div>
+                <ul class="tags"><li>Basket</li><li>Arbitrage</li><li>Esprit d’équipe</li></ul>
+              </div>
+              <figure class="facet__media facet__media--contain"><img src="assets/img/basket.png" alt="" width="499" height="499" loading="lazy"></figure>
+            </div>
+          </article>
+
+          <article class="facet stripes k6">
+            <button class="facet__btn" type="button" id="facet-6-btn" aria-expanded="false" aria-controls="facet-6"><span class="facet__num">06</span><span class="facet__name">Créer</span></button>
+            <div class="facet__panel" id="facet-6" role="region" aria-labelledby="facet-6-btn">
+              <div class="facet__content">
+                <span class="facet__big" aria-hidden="true">06</span>
+                <div>
+                  <h3 class="facet__title">Créer</h3>
+                  <p class="facet__text">Visuels, vidéos, fiches produits&nbsp;: Canva, CapCut et Metricool pour faire vivre une marque sur Instagram, TikTok et YouTube.</p>
+                </div>
+                <ul class="tags"><li>Canva</li><li>CapCut</li><li>Réseaux sociaux</li></ul>
+              </div>
+              <figure class="facet__media facet__media--icon" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M8 40l4-12L32 8l8 8-20 20z"/><path d="M28 12l8 8M12 28l8 8"/><path d="M38 30l1.5 3.5L43 35l-3.5 1.5L38 40l-1.5-3.5L33 35l3.5-1.5z"/></svg></figure>
+            </div>
+          </article>
+
+          <article class="facet stripes k7">
+            <button class="facet__btn" type="button" id="facet-7-btn" aria-expanded="false" aria-controls="facet-7"><span class="facet__num">07</span><span class="facet__name">Innover</span></button>
+            <div class="facet__panel" id="facet-7" role="region" aria-labelledby="facet-7-btn">
+              <div class="facet__content">
+                <span class="facet__big" aria-hidden="true">07</span>
+                <div>
+                  <h3 class="facet__title">Innover</h3>
+                  <p class="facet__text">Depuis janvier 2026, je développe une IA vocale qui prend les commandes à emporter des pizzerias. Au téléphone, oui.</p>
+                </div>
+                <ul class="tags"><li>IA vocale</li><li>Python</li><li>Automatisation</li></ul>
+              </div>
+              <figure class="facet__media"><img src="assets/img/web/projet-2.webp" alt="Tableau de bord de l’application de prise de commandes" width="540" height="1194" loading="lazy"></figure>
+            </div>
+          </article>
         </div>
-
-        <form action="https://formsubmit.co/mbaudet967@gmail.com" method="POST" class="mt-14">
-          <input type="hidden" name="_subject" value="Nouveau message depuis votre site perso">
-          <input type="hidden" name="_captcha" value="false">
-          <input type="hidden" name="_template" value="table">
-          <input type="hidden" name="_next" id="formNext" value="">
-
-          <div class="grid sm:grid-cols-3 gap-6">
-            <label class="block">
-              <span class="font-typewriter text-sm">Prénom</span>
-              <input type="text" name="Prénom" class="mt-2 w-full bg-transparent border border-white px-3 py-2.5 focus:border-accent focus:outline-none">
-            </label>
-            <label class="block">
-              <span class="font-typewriter text-sm">Nom</span>
-              <input type="text" name="Nom" class="mt-2 w-full bg-transparent border border-white px-3 py-2.5 focus:border-accent focus:outline-none">
-            </label>
-            <label class="block">
-              <span class="font-typewriter text-sm">E-mail *</span>
-              <input type="email" name="E-mail" required class="mt-2 w-full bg-transparent border border-white px-3 py-2.5 focus:border-accent focus:outline-none">
-            </label>
-          </div>
-          <label class="block mt-6">
-            <span class="font-typewriter text-sm">Message</span>
-            <textarea name="Message" rows="5" class="mt-2 w-full bg-transparent border border-white px-3 py-2.5 focus:border-accent focus:outline-none"></textarea>
-          </label>
-          <div class="flex justify-end mt-6">
-            <button type="submit" class="bg-accent text-black px-14 py-3 hover:bg-pink-300 transition-colors">Envoyer</button>
-          </div>
-        </form>
       </div>
     </section>
 
-    <!-- ===== Pied de page ===== -->
-    <footer class="border-t border-neutral-800">
-      <div class="max-w-6xl mx-auto px-5 py-14">
-        <div class="flex flex-wrap items-center justify-between gap-6">
-          <span class="font-display font-black text-3xl sm:text-4xl">Maël BAUDET</span>
-          <div class="flex gap-5">
-            <a href="https://www.linkedin.com/in/ma%C3%ABlbaudet/" target="_blank" rel="noopener" aria-label="LinkedIn" class="hover:opacity-70 transition-opacity">
-              <svg xmlns="http://www.w3.org/2000/svg" class="w-9 h-9" fill="currentColor" viewBox="0 0 24 24"><path d="M20.45 20.45h-3.55v-5.57c0-1.33-.03-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.47-.9 1.63-1.85 3.36-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.72v20.55C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.72C24 .77 23.2 0 22.22 0z"/></svg>
-            </a>
-            <a href="https://www.instagram.com/mael.baudet/" target="_blank" rel="noopener" aria-label="Instagram" class="hover:opacity-70 transition-opacity">
-              <svg xmlns="http://www.w3.org/2000/svg" class="w-9 h-9" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2.16c3.2 0 3.58.01 4.85.07 1.17.05 1.8.25 2.23.41.56.22.96.48 1.38.9.42.42.68.82.9 1.38.16.42.36 1.06.41 2.23.06 1.27.07 1.65.07 4.85s-.01 3.58-.07 4.85c-.05 1.17-.25 1.8-.41 2.23-.22.56-.48.96-.9 1.38-.42.42-.82.68-1.38.9-.42.16-1.06.36-2.23.41-1.27.06-1.65.07-4.85.07s-3.58-.01-4.85-.07c-1.17-.05-1.8-.25-2.23-.41a3.72 3.72 0 0 1-1.38-.9 3.72 3.72 0 0 1-.9-1.38c-.16-.42-.36-1.06-.41-2.23-.06-1.27-.07-1.65-.07-4.85s.01-3.58.07-4.85c.05-1.17.25-1.8.41-2.23.22-.56.48-.96.9-1.38.42-.42.82-.68 1.38-.9.42-.16 1.06-.36 2.23-.41 1.27-.06 1.65-.07 4.85-.07zM12 0C8.74 0 8.33.01 7.05.07 5.78.13 4.9.33 4.14.63a5.88 5.88 0 0 0-2.13 1.38A5.88 5.88 0 0 0 .63 4.14C.33 4.9.13 5.78.07 7.05.01 8.33 0 8.74 0 12s.01 3.67.07 4.95c.06 1.27.26 2.15.56 2.91.31.79.72 1.46 1.38 2.13a5.88 5.88 0 0 0 2.13 1.38c.76.3 1.64.5 2.91.56C8.33 23.99 8.74 24 12 24s3.67-.01 4.95-.07c1.27-.06 2.15-.26 2.91-.56a5.88 5.88 0 0 0 2.13-1.38 5.88 5.88 0 0 0 1.38-2.13c.3-.76.5-1.64.56-2.91.06-1.28.07-1.69.07-4.95s-.01-3.67-.07-4.95c-.06-1.27-.26-2.15-.56-2.91a5.88 5.88 0 0 0-1.38-2.13A5.88 5.88 0 0 0 19.86.63c-.76-.3-1.64-.5-2.91-.56C15.67.01 15.26 0 12 0zm0 5.84a6.16 6.16 0 1 0 0 12.32 6.16 6.16 0 0 0 0-12.32zM12 16a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm7.85-10.4a1.44 1.44 0 1 1-2.88 0 1.44 1.44 0 0 1 2.88 0z"/></svg>
-            </a>
+    <!-- ===== Feuille de match ===== -->
+    <section class="section" aria-label="Quelques chiffres" style="padding-top:0">
+      <div class="wrap">
+        <div class="sb" data-reveal="scale">
+          <div class="sb__top">
+            <span class="mono">Feuille de match</span>
+            <span class="sb__team">Baudet <b>·</b> saison 2026</span>
+            <span class="sb__clock"><span class="mono">Chrono</span><span class="led-wrap k3"><span class="led" data-clock data-ghost="88"><span>24</span></span></span></span>
+          </div>
+          <div class="sb__grid">
+            <div class="stat"><span class="led-wrap k1"><span class="led" data-count="12"><span>12</span></span></span><span class="stat__label">saisons de basket en club</span></div>
+            <div class="stat"><span class="led-wrap k2"><span class="led" data-count="5"><span>5</span></span></span><span class="stat__label">expériences sur le terrain</span></div>
+            <div class="stat"><span class="led-wrap k4"><span class="led" data-count="2"><span>2</span></span></span><span class="stat__label">pays d’études&nbsp;: France et Canada</span></div>
+            <div class="stat"><span class="led-wrap k6"><span class="led" data-count="5417"><span>5&nbsp;417</span></span></span><span class="stat__label">km entre Annecy et Rimouski</span></div>
           </div>
         </div>
-        <p class="text-neutral-500 mt-12">© 2026 All rights reserved.<br>Designed with rigor and intent.</p>
       </div>
-    </footer>
+    </section>
+
+    <!-- ===== Choisir sa page ===== -->
+    <section class="section" style="padding-top:0" aria-labelledby="vestiaire-title">
+      <div class="wrap">
+        <header class="section-head">
+          <p class="eyebrow k5" data-reveal>Le vestiaire</p>
+          <h2 class="h2" id="vestiaire-title" data-split>Choisissez votre <em>terrain</em></h2>
+        </header>
+        <nav class="bignav" data-bignav aria-label="Pages du portfolio">
+          <a class="bignav__row k1" href="experience.html" data-img="assets/img/web/projet-2.webp" data-cursor="Entrer" data-cursor-color="var(--c1)">
+            <span class="bignav__num mono">01</span>
+            <span class="bignav__title">Expérience</span>
+            <span class="bignav__desc">Stage, CDD, bénévolat et un projet d’IA</span>
+            <span class="bignav__arrow" aria-hidden="true">→</span>
+          </a>
+          <a class="bignav__row k5" href="formation.html" data-img="assets/img/web/paysage-hiver.webp" data-cursor="Entrer" data-cursor-color="var(--c5)">
+            <span class="bignav__num mono">02</span>
+            <span class="bignav__title">Formation</span>
+            <span class="bignav__desc">Annecy, Rimouski, et la suite</span>
+            <span class="bignav__arrow" aria-hidden="true">→</span>
+          </a>
+          <a class="bignav__row k6" href="plus.html" data-img="assets/img/web/moi-voyageur.webp" data-cursor="Entrer" data-cursor-color="var(--c6)">
+            <span class="bignav__num mono">03</span>
+            <span class="bignav__title">Le +</span>
+            <span class="bignav__desc">Mini-jeu, passions, étagère et contact</span>
+            <span class="bignav__arrow" aria-hidden="true">→</span>
+          </a>
+        </nav>
+      </div>
+      <div class="bignav__float" aria-hidden="true"><img alt=""></div>
+    </section>
   </main>
 
-  <!-- Bouton retour en haut -->
-  <a href="#top" id="backToTop" aria-label="Retour en haut" class="fixed bottom-6 right-6 z-50 w-14 h-14 rounded-full bg-accent flex items-center justify-center">
-    <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6 text-black" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
-      <path stroke-linecap="round" stroke-linejoin="round" d="m4.5 15.75 7.5-7.5 7.5 7.5"/>
-    </svg>
-  </a>
+  <!-- ===== Contact ===== -->
+  <footer class="footer" id="contact">
+    <div class="wrap">
+      <p class="eyebrow k4" data-reveal>Une alternance à pourvoir ?</p>
+      <h2 class="footer__title" data-reveal>On en <em>parle</em>&nbsp;?</h2>
+      <div class="footer__row">
+        <p class="footer__text" data-reveal>Je réponds vite, plus vite qu’une contre-attaque. Écrivez-moi, appelez-moi ou téléchargez mon CV.</p>
+        <div class="footer__actions" data-reveal style="--d:.1s">
+          <button class="btn btn--ink copy" type="button" data-copy="mbaudet967@gmail.com" data-magnetic>mbaudet967@gmail.com <span class="copy__hint">Copier</span></button>
+          <a class="btn" href="tel:+33767303140" data-magnetic>+33 7 67 30 31 40</a>
+          <a class="btn" href="assets/CV_Maël_BAUDET_alternance.pdf" target="_blank" rel="noopener" data-magnetic>CV <small>PDF</small></a>
+          <div class="socials">
+            <a href="https://www.linkedin.com/in/ma%C3%ABlbaudet/" target="_blank" rel="noopener" aria-label="LinkedIn"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.55v-5.57c0-1.33-.03-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.47-.9 1.63-1.85 3.36-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.72v20.55C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.72C24 .77 23.2 0 22.22 0z"/></svg></a>
+            <a href="https://www.instagram.com/mael.baudet/" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><rect x="2.5" y="2.5" width="19" height="19" rx="5.5"/><circle cx="12" cy="12" r="4.3"/><circle cx="17.6" cy="6.4" r=".9" fill="currentColor" stroke="none"/></svg></a>
+          </div>
+        </div>
+      </div>
+      <div class="footer__bottom">
+        <span>© <span data-year>2026</span> Maël Baudet — Annecy, Haute-Savoie</span>
+        <button class="motion" type="button" data-motion aria-pressed="true"><span class="motion__switch" aria-hidden="true"></span>Animations&nbsp;: <b data-motion-label>activées</b></button>
+        <a class="totop" href="#top"><span class="ball" aria-hidden="true"></span>Retour en haut</a>
+      </div>
+    </div>
+    <div class="footer__stripes seven" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+  </footer>
 
-  <script src="assets/main.js"></script>
-  <script src="assets/mascotte.js"></script>
+  <div class="toast" role="status" aria-live="polite"></div>
 </body>
 </html>
